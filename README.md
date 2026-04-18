@@ -28,6 +28,9 @@
 
 ## 🚀 快速开始
 
+### GitHub 仓库
+🔗 **项目地址**：https://github.com/JassicaLee666/note-ai-tool
+
 ### 环境要求
 - Node.js 16+ 
 - npm 或 yarn

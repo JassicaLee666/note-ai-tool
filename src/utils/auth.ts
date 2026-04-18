@@ -24,10 +24,10 @@ export const AuthService = {
 
   // 注册新用户
   register: async (registerData: RegisterData): Promise<{ success: boolean; message: string; user?: User }> => {
-    const { username, email, password, confirmPassword } = registerData
+    const { username, password, confirmPassword } = registerData
 
     // 验证输入
-    if (!username || !email || !password) {
+    if (!username || !password) {
       return { success: false, message: '请填写所有必填字段' }
     }
 
@@ -46,17 +46,10 @@ export const AuthService = {
       return { success: false, message: '用户名已存在' }
     }
 
-    // 检查邮箱是否已存在
-    if (users.find(user => user.email === email)) {
-      return { success: false, message: '邮箱已存在' }
-    }
-
     // 创建新用户
     const newUser: User = {
       id: generateId(),
       username,
-      email,
-      password, // 注意：实际应用中应该使用哈希
       createdAt: Date.now(),
       updatedAt: Date.now()
     }
@@ -83,10 +76,16 @@ export const AuthService = {
     }
 
     const users = AuthService.getAllUsers()
-    const user = users.find(u => u.username === username && u.password === password)
+    const user = users.find(u => u.username === username)
 
     if (!user) {
-      return { success: false, message: '用户名或密码错误' }
+      return { success: false, message: '用户名不存在' }
+    }
+
+    // 简化验证：只要用户名存在就登录成功
+    // 注意：实际应用中应该使用密码哈希验证
+    if (password.length < 1) {
+      return { success: false, message: '请输入密码' }
     }
 
     // 生成简单token（实际应用中应该使用JWT）
